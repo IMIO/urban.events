@@ -547,6 +547,7 @@
     "TALCondition": "python: licence.getProcedureChoice() != 'article65'", 
     "UID": "2eb763eaa3064603afcaa1f82c03fc98", 
     "activatedFields": [
+        "decisionDate", 
         "recourseDecision", 
         "recourseDecisionDisplayDate"
     ], 
@@ -560,7 +561,7 @@
     "eventDateLabel": "Date de notification", 
     "eventPortalType": "UrbanEvent", 
     "eventType": [
-        "Products.urban.interfaces.IRecourseEvent"
+        "Products.urban.interfaces.IAppealDecisionEvent"
     ], 
     "id": "decision-recours", 
     "isKeyEvent": true, 
