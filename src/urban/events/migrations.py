@@ -10,6 +10,56 @@ import os
 logger = logging.getLogger("urban.events: migrations")
 
 
+CODT_AND_ENV_LICENCE_TYPES = [
+    "codt_uniquelicence",
+    "codt_uniqueborderinglicence",
+    "envclassone",
+    "envclasstwo",
+]
+APPEAL_LICENCE_TYPES = ["codt_uniquelicence",
+    "codt_uniqueborderinglicence",
+    "envclassone",
+    "envclasstwo",
+    "envclassbordering",
+    "codt_buildlicence",
+    "codt_parceloutlicence",
+    "codt_urbancertificatetwo",
+    "codt_article127",
+    "article65"
+    ]
+DECISION_OF_APPEAL_EVENT_IDS = ["decision-recours", "decision-du-recours"]
+DECISION_OF_APPEAL_MARKER = "Products.urban.interfaces.IAppealDecisionEvent"
+
+
+def install_event_configs(event_ids, licence_types):
+    """Import the given event configs for each licence type, skipping the
+    event configs that already exist.
+
+    :param event_ids: an event config id (json filename without extension)
+    :param licence_types: list of licence type config folders
+    """
+    if not isinstance(event_ids, (list, tuple)):
+        event_ids = [event_ids]
+    logger.info("starting : Import {0} event(s)".format(", ".join(event_ids)))
+    if "liege" in utils.get_configs():
+        cfg_folder = "liege"
+    else:
+        cfg_folder = "standard"
+    for licence_type in licence_types:
+        for event_id in event_ids:
+            utils.import_all_config(
+                base_json_path="./profiles/config/{0}/{1}".format(
+                    cfg_folder,
+                    licence_type,
+                ),
+                match_filename="{0}.json".format(event_id),
+                handle_existing_content=utils.ExistingContent.SKIP,
+            )
+    # imported configs with a null description get '' instead of a RichTextValue
+    fix_empty_description_on_event_configs(None)
+    logger.info("upgrade done!")
+
+
 def update_talcondition_on_events(context):
     logger.info("starting : Update TAL Condition on new events")
     brains = api.content.find(
@@ -109,54 +159,22 @@ def import_free_notification_event(context):
 
 
 def install_uniquelicence_and_envevents(context):
-    logger.info(
-        "starting : Import codt_uniquelicence, envclassone and envclasstwo events"
+    install_event_configs(
+        event_ids=[
+            "dossier-abandonne",
+            "refus-tacite",
+            "information",
+            "cession",
+        ],
+        licence_types=["envclassone", "codt_uniquelicence", "envclasstwo"],
     )
-    new_events = [
-        "dossier-abandonne",
-        "refus-tacite",
-        "information",
-        "cession",
-    ]
-    if "liege" in utils.get_configs():
-        cfg_folder = "liege"
-    else:
-        cfg_folder = "standard"
-    for licence_type in ["envclassone", "codt_uniquelicence", "envclasstwo"]:
-        # only import the new events to not override existing event configs
-        for event_id in new_events:
-            utils.import_all_config(
-                base_json_path="./profiles/config/{0}/{1}".format(
-                    cfg_folder,
-                    licence_type,
-                ),
-                handle_existing_content=utils.ExistingContent.SKIP,
-                match_filename="{0}.json".format(event_id),
-            )
-    logger.info("upgrade done!")
 
 
 def import_acknowledgment_of_transfer_event(context):
-    logger.info("starting : Import acknowledgment of transfer event")
-    if "liege" in utils.get_configs():
-        cfg_folder = "liege"
-    else:
-        cfg_folder = "standard"
-    for licence_type in [
-        "codt_uniquelicence",
-        "envclassone",
-        "envclasstwo",
-    ]:
-        utils.import_all_config(
-            base_json_path="./profiles/config/{0}/{1}".format(
-                cfg_folder,
-                licence_type,
-            ),
-            match_filename="prise-de-connaissance-de-la-cession.json",
-            handle_existing_content=utils.ExistingContent.SKIP,
-        )
-
-    logger.info("upgrade done!")
+    install_event_configs(
+        event_ids="prise-de-connaissance-de-la-cession",
+        licence_types=["codt_uniquelicence", "envclassone", "envclasstwo"],
+    )
 
 
 def import_article_65_event(context):
@@ -177,75 +195,24 @@ def import_article_65_event(context):
 
 
 def import_abandon_register_modification_event(context):
-    logger.info("starting : Import abandon register modification event")
-    if "liege" in utils.get_configs():
-        cfg_folder = "liege"
-    else:
-        cfg_folder = "standard"
-    for licence_type in [
-        "codt_uniquelicence",
-        "codt_uniqueborderinglicence",
-        "envclassone",
-        "envclasstwo",
-    ]:
-        utils.import_all_config(
-            base_json_path="./profiles/config/{0}/{1}".format(
-                cfg_folder,
-                licence_type,
-            ),
-            match_filename="abandon-register-modification.json",
-            handle_existing_content=utils.ExistingContent.SKIP,
-        )
-
-    logger.info("upgrade done!")
+    install_event_configs(
+        event_ids="abandon-register-modification",
+        licence_types=CODT_AND_ENV_LICENCE_TYPES,
+    )
 
 
 def import_decision_register_of_modification_event(context):
-    logger.info("starting : Import decision register of modification event")
-    if "liege" in utils.get_configs():
-        cfg_folder = "liege"
-    else:
-        cfg_folder = "standard"
-    for licence_type in [
-        "codt_uniquelicence",
-        "codt_uniqueborderinglicence",
-        "envclassone",
-        "envclasstwo",
-    ]:
-        utils.import_all_config(
-            base_json_path="./profiles/config/{0}/{1}".format(
-                cfg_folder,
-                licence_type,
-            ),
-            match_filename="decision_registre_modifications.json",
-            handle_existing_content=utils.ExistingContent.SKIP,
-        )
-
-    logger.info("upgrade done!")
+    install_event_configs(
+        event_ids="decision_registre_modifications",
+        licence_types=CODT_AND_ENV_LICENCE_TYPES,
+    )
 
 
 def install_provision_of_security_event(context):
-    logger.info("starting : Import provision of security event")
-    if "liege" in utils.get_configs():
-        cfg_folder = "liege"
-    else:
-        cfg_folder = "standard"
-    for licence_type in [
-        "codt_uniquelicence",
-        "codt_uniqueborderinglicence",
-        "envclassone",
-        "envclasstwo",
-    ]:
-        utils.import_all_config(
-            base_json_path="./profiles/config/{0}/{1}".format(
-                cfg_folder,
-                licence_type,
-            ),
-            match_filename="constitution_surete.json",
-            handle_existing_content=utils.ExistingContent.SKIP,
-        )
-
-    logger.info("upgrade done!")
+    install_event_configs(
+        event_ids="constitution_surete",
+        licence_types=CODT_AND_ENV_LICENCE_TYPES,
+    )
 
 
 def fix_empty_description_on_event_configs(context):
@@ -315,4 +282,42 @@ def import_missing_events_and_update_cession_talcondition(context):
             obj.TALCondition = u"here/mayAddTransferOfLicenceEvent"
             logger.info("Update {0}".format(obj.absolute_url()))
 
+    logger.info("upgrade done!")
+
+
+def install_appeal_event_config(context):
+    install_event_configs(
+        event_ids=[
+            "acknowledgment_of_receipt_of_appeal",
+            "depot-recours",
+            "accuse-recption-recours",
+            "affichage-du-recours",
+            "analyse-du-recours",
+            "avis-de-la-car-sur-recours",
+            "renonciation",
+        ],
+        licence_types=APPEAL_LICENCE_TYPES,
+    )
+
+
+def update_marker_on_decision_recours_event(context):
+    logger.info("starting : Set decision of appeal marker on recourse decision events")
+    brains = api.content.find(
+        context=api.portal.get_tool("portal_urban"),
+        id=DECISION_OF_APPEAL_EVENT_IDS,
+        portal_type="EventConfig",
+    )
+    for brain in brains:
+        obj = brain.getObject()
+        # replace the existing markers by the decision of appeal marker only
+        obj.eventType = (DECISION_OF_APPEAL_MARKER,)
+        obj.TALCondition = u"python:False"
+        activated = list(obj.activatedFields or [])
+        for field in ("decisionDate", "recourseDecision"):
+            if field not in activated:
+                activated.append(field)
+        obj.activatedFields = activated
+
+        obj.reindexObject()
+        logger.info("Update {0}".format(obj.absolute_url()))
     logger.info("upgrade done!")

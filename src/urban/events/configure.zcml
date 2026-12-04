@@ -180,4 +180,20 @@
     profile="urban.events:default"
     />
 
+    <genericsetup:upgradeStep
+    title="Import appeal events"
+    description=""
+    source="1016"
+    destination="1017"
+    handler=".migrations.install_appeal_event_config"
+    profile="urban.events:default"
+    />
+  <genericsetup:upgradeStep
+    title="Update decision recours event"
+    description=""
+    source="1017"
+    destination="1018"
+    handler=".migrations.update_marker_on_decision_recours_event"
+    profile="urban.events:default"
+    />
 </configure>

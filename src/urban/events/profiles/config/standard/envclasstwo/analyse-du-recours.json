@@ -1,0 +1,68 @@
+[
+    {
+        "@id": "http://localhost:8081/arlon/arlon/portal_urban/envclasstwo/eventconfigs/analyse-du-recours",
+        "@relative_path": "/portal_urban/envclasstwo/eventconfigs/analyse-du-recours",
+        "@type": "EventConfig",
+        "TALCondition": "python: False",
+        "UID": "f625e79848a9441988a2aeecd2be7f68",
+        "activatedFields": [],
+        "allow_discussion": false,
+        "created": "2026-11-27T13:20:45+00:00",
+        "description": {
+            "content-type": "text/html",
+            "data": "",
+            "encoding": "utf-8"
+        },
+        "eventDateLabel": null,
+        "eventPortalType": "UrbanEvent",
+        "eventType": [
+            "Products.urban.interfaces.IAppealAnalysisEvent"
+        ],
+        "id": "analyse-du-recours",
+        "isKeyEvent": true,
+        "is_folderish": true,
+        "keyDates": [
+            "eventDate"
+        ],
+        "layout": "view",
+        "licence_url": "http://localhost:8081/arlon/arlon/portal_urban/envclasstwo",
+        "lock": {
+            "created": "2026-12-03T12:34:41.786590",
+            "creator": "admin",
+            "creator_name": "admin",
+            "creator_url": "http://localhost:8081/arlon/arlon/author/admin",
+            "locked": true,
+            "name": "plone.locking.stealable",
+            "stealable": true,
+            "time": 1796297681.78659,
+            "timeout": 600,
+            "token": "0.77272768828-0.0579683877062-00105A989226:1796297681.787"
+        },
+        "modified": "2026-11-27T13:20:45+00:00",
+        "parent": {
+            "@id": "http://localhost:8081/arlon/arlon/portal_urban/envclasstwo/eventconfigs",
+            "@type": "Folder",
+            "UID": "99bdffcf7b3442c695670cadd700162e",
+            "description": "",
+            "licence_url": "http://localhost:8081/arlon/arlon/portal_urban/envclasstwo",
+            "review_state": "private",
+            "title": "Types d'\u00e9v\u00e8nements"
+        },
+        "review_state": "enabled",
+        "showTitle": false,
+        "textDefaultValues": [],
+        "title": "Analyse du recours",
+        "version": "current",
+        "workflow_history": {
+            "activation_workflow": [
+                {
+                    "action": null,
+                    "actor": "admin",
+                    "comments": "",
+                    "review_state": "enabled",
+                    "time": "2026-11-27T13:20:45+00:00"
+                }
+            ]
+        }
+    }
+]
