@@ -1,0 +1,66 @@
+[
+    {
+        "@id": "http://localhost:8081/arlon/arlon/portal_urban/codt_parceloutlicence/eventconfigs/accuse-de-reception-recours",
+        "@relative_path": "/portal_urban/codt_parceloutlicence/eventconfigs/accuse-de-reception-recours",
+        "@type": "EventConfig",
+        "TALCondition": "python: False",
+        "UID": "7ad8dded6c254c76bd7962cae5de347b",
+        "activatedFields": [
+            "auditionDate"
+        ],
+        "allow_discussion": false,
+        "created": "2026-12-03T10:48:30+00:00",
+        "description": null,
+        "eventDateLabel": null,
+        "eventPortalType": "UrbanEvent",
+        "eventType": [
+            "Products.urban.interfaces.IAppealAcknowledgmentEvent"
+        ],
+        "id": "accuse-de-reception-recours",
+        "isKeyEvent": true,
+        "is_folderish": true,
+        "keyDates": [
+            "eventDate"
+        ],
+        "layout": "view",
+        "licence_url": "http://localhost:8081/arlon/arlon/portal_urban/codt_parceloutlicence",
+        "lock": {
+            "created": "2026-12-03T12:38:20.850696",
+            "creator": "admin",
+            "creator_name": "admin",
+            "creator_url": "http://localhost:8081/arlon/arlon/author/admin",
+            "locked": true,
+            "name": "plone.locking.stealable",
+            "stealable": true,
+            "time": 1796297900.850696,
+            "timeout": 600,
+            "token": "0.692194121779-0.701815279013-00105A989226:1796297900.851"
+        },
+        "modified": "2026-12-03T10:48:30+00:00",
+        "parent": {
+            "@id": "http://localhost:8081/arlon/arlon/portal_urban/codt_parceloutlicence/eventconfigs",
+            "@type": "Folder",
+            "UID": "99bdffcf7b3442c695670cadd700162e",
+            "description": "",
+            "licence_url": "http://localhost:8081/arlon/arlon/portal_urban/codt_parceloutlicence",
+            "review_state": "private",
+            "title": "Types d'\u00e9v\u00e8nements"
+        },
+        "review_state": "enabled",
+        "showTitle": false,
+        "textDefaultValues": [],
+        "title": "Accus\u00e9 de r\u00e9ception d\u2019un recours",
+        "version": "current",
+        "workflow_history": {
+            "activation_workflow": [
+                {
+                    "action": null,
+                    "actor": "admin",
+                    "comments": "",
+                    "review_state": "enabled",
+                    "time": "2026-12-03T10:48:30+00:00"
+                }
+            ]
+        }
+    }
+]
