@@ -135,7 +135,7 @@
     profile="urban.events:default"
     />
 
-    <genericsetup:upgradeStep
+  <genericsetup:upgradeStep
     title="Fix empty RichText description on event configs"
     description=""
     source="1012"
@@ -177,6 +177,15 @@
     source="1015"
     destination="1016"
     handler=".migrations.import_missing_events_and_update_cession_talcondition"
+    profile="urban.events:default"
+    />
+
+  <genericsetup:upgradeStep
+    title="Reorder Article 65 events"
+    description=""
+    source="1016"
+    destination="1017"
+    handler=".migrations.reorder_article_65_events"
     profile="urban.events:default"
     />
 
