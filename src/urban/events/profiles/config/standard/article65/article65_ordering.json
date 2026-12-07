@@ -1,0 +1,62 @@
+[
+    {
+        "order": 0,
+        "path": "/urbanisme/portal_urban/article65/eventconfigs/projet-de-revision-des-conditions-particulieres",
+        "uuid": "df1e26665cf3459fba3efbc763be6361"
+    },
+    {
+        "order": 1,
+        "path": "/urbanisme/portal_urban/article65/eventconfigs/depot-de-revision-des-conditions-particulieres",
+        "uuid": "9cd6235d7844445f8e5d6477744ade86"
+    },
+    {
+        "order": 2,
+        "path": "/urbanisme/portal_urban/article65/eventconfigs/envoi-du-dossier-au-ft",
+        "uuid": "1e09c7480a14409995f675fc3954d811"
+    },
+    {
+        "order": 3,
+        "path": "/urbanisme/portal_urban/article65/eventconfigs/demande-irrecevable",
+        "uuid": "44741f944b834e8283f8d5723e9e709b"
+    },
+    {
+        "order": 4,
+        "path": "/urbanisme/portal_urban/article65/eventconfigs/recevabilite-article-65",
+        "uuid": "9ba28b5e614f49a6a430bc4e3ac4f5d8"
+    },
+    {
+        "order": 5,
+        "path": "/urbanisme/portal_urban/article65/eventconfigs/enquete-publique",
+        "uuid": "210b182d67e5401f808922452ab53305"
+    },
+    {
+        "order": 6,
+        "path": "/urbanisme/portal_urban/article65/eventconfigs/avis-prealable-du-college",
+        "uuid": "b309c41b77fb4bd58fda8b10a82b5ec6"
+    },
+    {
+        "order": 7,
+        "path": "/urbanisme/portal_urban/article65/eventconfigs/decision-du-college",
+        "uuid": "7ed914ba760e4e85b1cfa0a888f0652d"
+    },
+    {
+        "order": 8,
+        "path": "/urbanisme/portal_urban/article65/eventconfigs/decision-du-ft",
+        "uuid": "7362eee9978942d58a00f8b9779c60fe"
+    },
+    {
+        "order": 9,
+        "path": "/urbanisme/portal_urban/article65/eventconfigs/affichage-de-la-decision",
+        "uuid": "a8ce919bb6cc4ec0b6caef0c85b97933"
+    },
+    {
+        "order": 10,
+        "path": "/urbanisme/portal_urban/article65/eventconfigs/refus-tacite",
+        "uuid": "22129da0aab34039a13d7f248ae4d8f6"
+    },
+    {
+        "order": 11,
+        "path": "/urbanisme/portal_urban/article65/eventconfigs/abandon",
+        "uuid": "7fb20cdba69445169388f1f96380a959"
+    }
+]
