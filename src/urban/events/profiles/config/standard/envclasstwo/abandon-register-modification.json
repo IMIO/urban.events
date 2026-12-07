@@ -37,7 +37,7 @@
         "review_state": "enabled",
         "showTitle": false,
         "textDefaultValues": [],
-        "title": "Abandon Register Modification",
+        "title": "Abandon du registre de modification",
         "version": "current",
         "workflow_history": {
             "activation_workflow": [

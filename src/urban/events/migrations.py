@@ -261,3 +261,20 @@ def fix_empty_description_on_event_configs(context):
             logger.info("Update {0}".format(obj.absolute_url()))
 
     logger.info("upgrade done!")
+
+
+def translate_event_title(context):
+    logger.info("starting : Translate abandon register modification event title")
+    brains = api.content.find(
+        container=api.portal.get_tool("portal_urban"),
+        id="abandon-register-modification",
+        portal_type=["EventConfig"],
+    )
+    for brain in brains:
+        obj = brain.getObject()
+        if obj.title == u"Abandon Register Modification":
+            obj.title = u"Abandon du registre de modification"
+            obj.reindexObject(idxs=["Title", "SearchableText", "sortable_title"])
+            logger.info("Update {0}".format(obj.absolute_url()))
+
+    logger.info("upgrade done!")
