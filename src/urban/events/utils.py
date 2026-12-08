@@ -7,9 +7,7 @@ from zope.component.hooks import getSite
 
 import json
 import os
-import logging
 
-logger = logging.getLogger("urban.event")
 
 def get_configs():
     """Return the configs defined in `URBAN_EVENT_CONFIGS` env variable"""
