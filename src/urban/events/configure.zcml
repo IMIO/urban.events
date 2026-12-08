@@ -153,4 +153,13 @@
     profile="urban.events:default"
     />
 
+  <genericsetup:upgradeStep
+    title="Translate abandon register modification event title"
+    description=""
+    source="1013"
+    destination="1014"
+    handler=".migrations.translate_event_title"
+    profile="urban.events:default"
+    />
+
 </configure>
