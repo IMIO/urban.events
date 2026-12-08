@@ -172,11 +172,11 @@
     />
 
   <genericsetup:upgradeStep
-    title="Add transfer of licence TAL condition on cession event configs"
+    title="Import missing codt_uniquelicence event configs and add transfer of licence TAL condition on cession event configs"
     description=""
     source="1015"
     destination="1016"
-    handler=".migrations.update_talcondition_on_cession_events"
+    handler=".migrations.import_missing_events_and_update_cession_talcondition"
     profile="urban.events:default"
     />
 
