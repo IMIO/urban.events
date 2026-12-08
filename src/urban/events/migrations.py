@@ -295,3 +295,24 @@ def import_miscdemandenvironment_events(context):
         )
 
     logger.info("upgrade done!")
+
+
+def import_missing_events_and_update_cession_talcondition(context):
+    logger.info("starting : Update TAL Condition on cession event configs")
+    portal_urban = api.portal.get_tool("portal_urban")
+    # codt_uniquelicence event configs were missing in the liege profile when
+    # these steps first ran: run them again, existing configs are skipped
+    install_uniquelicence_and_envevents(context)
+    import_acknowledgment_of_transfer_event(context)
+    for licence_type in ["envclassone", "envclasstwo", "codt_uniquelicence"]:
+        licence_config = getattr(portal_urban, licence_type, None)
+        if licence_config is None or "eventconfigs" not in licence_config:
+            continue
+        obj = licence_config.eventconfigs.get("cession")
+        if obj is None:
+            continue
+        if not obj.TALCondition:
+            obj.TALCondition = u"here/mayAddTransferOfLicenceEvent"
+            logger.info("Update {0}".format(obj.absolute_url()))
+
+    logger.info("upgrade done!")
