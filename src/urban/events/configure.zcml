@@ -135,4 +135,49 @@
     profile="urban.events:default"
     />
 
+    <genericsetup:upgradeStep
+    title="Fix empty RichText description on event configs"
+    description=""
+    source="1012"
+    destination="1013"
+    handler=".migrations.fix_empty_description_on_event_configs"
+    profile="urban.events:default"
+    />
+
+  <genericsetup:upgradeStep
+    title="Import provision of security event"
+    description="Event config used by the NOTICE ACTE_CONSTITUTION_SURETE_COMMUNE notification"
+    source="1011"
+    destination="1012"
+    handler=".migrations.install_provision_of_security_event"
+    profile="urban.events:default"
+    />
+
+  <genericsetup:upgradeStep
+    title="Translate abandon register modification event title"
+    description=""
+    source="1013"
+    destination="1014"
+    handler=".migrations.translate_event_title"
+    profile="urban.events:default"
+    />
+
+  <genericsetup:upgradeStep
+    title="Import Misc Demand Environment events"
+    description=""
+    source="1014"
+    destination="1015"
+    handler=".migrations.import_miscdemandenvironment_events"
+    profile="urban.events:default"
+    />
+
+  <genericsetup:upgradeStep
+    title="Import missing codt_uniquelicence event configs and add transfer of licence TAL condition on cession event configs"
+    description=""
+    source="1015"
+    destination="1016"
+    handler=".migrations.import_missing_events_and_update_cession_talcondition"
+    profile="urban.events:default"
+    />
+
 </configure>

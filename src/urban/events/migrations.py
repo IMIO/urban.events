@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 
 from plone import api
+from plone.app.textfield.value import RichTextValue
 from urban.events import utils
 
 import logging
@@ -219,5 +220,99 @@ def import_decision_register_of_modification_event(context):
             match_filename="decision_registre_modifications.json",
             handle_existing_content=utils.ExistingContent.SKIP,
         )
+
+    logger.info("upgrade done!")
+
+
+def install_provision_of_security_event(context):
+    logger.info("starting : Import provision of security event")
+    if "liege" in utils.get_configs():
+        cfg_folder = "liege"
+    else:
+        cfg_folder = "standard"
+    for licence_type in [
+        "codt_uniquelicence",
+        "codt_uniqueborderinglicence",
+        "envclassone",
+        "envclasstwo",
+    ]:
+        utils.import_all_config(
+            base_json_path="./profiles/config/{0}/{1}".format(
+                cfg_folder,
+                licence_type,
+            ),
+            match_filename="constitution_surete.json",
+            handle_existing_content=utils.ExistingContent.SKIP,
+        )
+
+    logger.info("upgrade done!")
+
+
+def fix_empty_description_on_event_configs(context):
+    logger.info("starting : Fix empty RichText description on event configs")
+    brains = api.content.find(
+        container=api.portal.get_tool("portal_urban"),
+        portal_type=["EventConfig", "OpinionEventConfig"],
+    )
+    for brain in brains:
+        obj = brain.getObject()
+        if not isinstance(obj.description, RichTextValue):
+            obj.description = RichTextValue(u"", "text/html", "text/html")
+            logger.info("Update {0}".format(obj.absolute_url()))
+
+    logger.info("upgrade done!")
+
+
+def translate_event_title(context):
+    logger.info("starting : Translate abandon register modification event title")
+    brains = api.content.find(
+        container=api.portal.get_tool("portal_urban"),
+        id="abandon-register-modification",
+        portal_type=["EventConfig"],
+    )
+    for brain in brains:
+        obj = brain.getObject()
+        if obj.title == u"Abandon Register Modification":
+            obj.title = u"Abandon du registre de modification"
+            obj.reindexObject(idxs=["Title", "SearchableText", "sortable_title"])
+            logger.info("Update {0}".format(obj.absolute_url()))
+
+    logger.info("upgrade done!")
+
+
+def import_miscdemandenvironment_events(context):
+    logger.info("starting : Import miscdemandenvironment events")
+
+    if "liege" in utils.get_configs():
+        utils.import_all_config(
+            base_json_path="./profiles/config/liege/miscdemandenvironment",
+            handle_existing_content=utils.ExistingContent.SKIP,
+        )
+    else:
+        utils.import_all_config(
+            base_json_path="./profiles/config/standard/miscdemandenvironment",
+            handle_existing_content=utils.ExistingContent.SKIP,
+        )
+
+    logger.info("upgrade done!")
+
+
+def import_missing_events_and_update_cession_talcondition(context):
+    logger.info("starting : Update TAL Condition on cession event configs")
+    portal_urban = api.portal.get_tool("portal_urban")
+    # codt_uniquelicence event configs were missing in the liege profile when
+    # these steps first ran: run them again, existing configs are skipped
+    install_uniquelicence_and_envevents(context)
+    import_acknowledgment_of_transfer_event(context)
+    for licence_type in ["envclassone", "envclasstwo", "codt_uniquelicence"]:
+        licence_config = getattr(portal_urban, licence_type, None)
+        if licence_config is None or "eventconfigs" not in licence_config:
+            continue
+        obj = licence_config.eventconfigs.get("cession")
+        if obj is None:
+            continue
+        if not obj.TALCondition:
+            obj.TALCondition = u"here/mayAddTransferOfLicenceEvent"
+            logger.info("Update {0}".format(obj.absolute_url()))
 
     logger.info("upgrade done!")
