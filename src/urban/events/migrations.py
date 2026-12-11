@@ -7,6 +7,7 @@ from urban.events import utils
 import logging
 import os
 
+
 logger = logging.getLogger("urban.events: migrations")
 
 
@@ -314,5 +315,37 @@ def import_missing_events_and_update_cession_talcondition(context):
         if not obj.TALCondition:
             obj.TALCondition = u"here/mayAddTransferOfLicenceEvent"
             logger.info("Update {0}".format(obj.absolute_url()))
+
+    logger.info("upgrade done!")
+
+
+def reorder_article_65_events(context):
+    logger.info("starting : Reorder article 65 events")
+
+    directory_path = os.path.dirname(os.path.realpath(__file__))
+    root_site = api.portal.get()
+    config_folder_name = "liege" if "liege" in utils.get_configs() else "standard"
+    ordering_json_path = os.path.normpath(
+        os.path.join(
+            directory_path,
+            "profiles/config",
+            config_folder_name,
+            "article65/article65_ordering.json",
+        )
+    )
+
+    context_plone = os.path.normpath(
+        os.path.join(
+            "/".join(root_site.getPhysicalPath()),
+            "portal_urban",
+            "article65",
+            "eventconfigs",
+        )
+    )
+
+    utils.ordering_content(
+        json_path=ordering_json_path,
+        context=context_plone,
+    )
 
     logger.info("upgrade done!")
