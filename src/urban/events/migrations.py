@@ -16,7 +16,8 @@ CODT_AND_ENV_LICENCE_TYPES = [
     "envclassone",
     "envclasstwo",
 ]
-APPEAL_LICENCE_TYPES = ["codt_uniquelicence",
+APPEAL_LICENCE_TYPES = [
+    "codt_uniquelicence",
     "codt_uniqueborderinglicence",
     "envclassone",
     "envclasstwo",
@@ -25,8 +26,8 @@ APPEAL_LICENCE_TYPES = ["codt_uniquelicence",
     "codt_parceloutlicence",
     "codt_urbancertificatetwo",
     "codt_article127",
-    "article65"
-    ]
+    "article65",
+]
 DECISION_OF_APPEAL_EVENT_IDS = ["decision-recours", "decision-du-recours"]
 DECISION_OF_APPEAL_MARKER = "Products.urban.interfaces.IAppealDecisionEvent"
 
@@ -288,9 +289,8 @@ def import_missing_events_and_update_cession_talcondition(context):
 def install_appeal_event_config(context):
     install_event_configs(
         event_ids=[
-            "acknowledgment_of_receipt_of_appeal",
             "depot-recours",
-            "accuse-recption-recours",
+            "accuse-de-reception-recours",
             "affichage-du-recours",
             "analyse-du-recours",
             "avis-de-la-car-sur-recours",
@@ -309,11 +309,18 @@ def update_marker_on_decision_recours_event(context):
     )
     for brain in brains:
         obj = brain.getObject()
-        # replace the existing markers by the decision of appeal marker only
-        obj.eventType = (DECISION_OF_APPEAL_MARKER,)
-        obj.TALCondition = u"python:False"
+        # add the decision of appeal marker, keeping the existing ones
+        # (e.g. IRecourseEvent, used by getLastRecourse) and the TAL condition
+        event_types = list(obj.eventType or [])
+        if DECISION_OF_APPEAL_MARKER not in event_types:
+            event_types.append(DECISION_OF_APPEAL_MARKER)
+        obj.eventType = tuple(event_types)
         activated = list(obj.activatedFields or [])
-        for field in ("decisionDate", "recourseDecision"):
+        for field in (
+            "decisionDate",
+            "recourseDecision",
+            "recourseDecisionDisplayDate",
+        ):
             if field not in activated:
                 activated.append(field)
         obj.activatedFields = activated
