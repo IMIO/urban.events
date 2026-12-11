@@ -39,6 +39,17 @@ def remove_none(data):
     return [{k: v for k, v in item.items() if v is not None} for item in data]
 
 
+def fix_description_field(data, mode):
+    for item in data:
+        check = not item.get("description")
+        if mode == ExistingContent.UPDATE:
+            check = "description" in item and item["description"] is None
+
+        if check:
+            item["description"] = ""
+    return data
+
+
 def fix_id(id):
     if "portal_urban" not in id:
         raise ValueError("'portal_urban' not in {}".format(id))
@@ -177,6 +188,7 @@ def import_json_config(
     import_content.handle_missing_parent = 0
 
     data = remove_uid(data)
+    data = fix_description_field(data, handle_existing_content)
     data = remove_none(data)
     data = fix_all_ids(data, id_replacements)
     data = handle_update_keys(data, handle_existing_content, update_keys)
