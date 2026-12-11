@@ -7,7 +7,6 @@ from urban.events import utils
 import logging
 import os
 
-from urban.events.utils import ordering_content
 
 logger = logging.getLogger("urban.events: migrations")
 
@@ -337,7 +336,7 @@ def reorder_article_65_events(context):
         )
     )
 
-    ordering_content(
+    utils.ordering_content(
         json_path=ordering_json_path,
         context=context_plone,
     )
