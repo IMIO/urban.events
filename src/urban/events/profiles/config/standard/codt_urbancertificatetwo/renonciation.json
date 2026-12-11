@@ -1,0 +1,52 @@
+[{
+    "@id": "http://localhost:8081/arlon/arlon/portal_urban/codt_urbancertificatetwo/eventconfigs/renonciation", 
+    "@relative_path": "/portal_urban/codt_urbancertificatetwo/eventconfigs/renonciation", 
+    "@type": "EventConfig", 
+    "TALCondition": "python: False", 
+    "UID": "32acab79f3d34d7ab0fe9b70811b9ab8", 
+    "activatedFields": [], 
+    "allow_discussion": false, 
+    "created": "2026-12-03T11:49:20+00:00", 
+    "description": null, 
+    "eventDateLabel": null, 
+    "eventPortalType": "UrbanEvent", 
+    "eventType": [
+        "Products.urban.interfaces.IAbandonEvent"
+    ], 
+    "id": "renonciation", 
+    "isKeyEvent": true, 
+    "is_folderish": true, 
+    "keyDates": [], 
+    "layout": "view", 
+    "licence_url": "http://localhost:8081/arlon/arlon/portal_urban/codt_urbancertificatetwo", 
+    "lock": {
+        "locked": false, 
+        "stealable": true
+    }, 
+    "modified": "2026-12-03T11:49:20+00:00", 
+    "parent": {
+        "@id": "http://localhost:8081/arlon/arlon/portal_urban/codt_urbancertificatetwo/eventconfigs", 
+        "@type": "Folder", 
+        "UID": "99bdffcf7b3442c695670cadd700162e", 
+        "description": "", 
+        "licence_url": "http://localhost:8081/arlon/arlon/portal_urban/codt_urbancertificatetwo", 
+        "review_state": "private", 
+        "title": "Types d'\u00e9v\u00e8nements"
+    }, 
+    "review_state": "enabled", 
+    "showTitle": false, 
+    "textDefaultValues": [], 
+    "title": "Renonciation", 
+    "version": "current", 
+    "workflow_history": {
+        "activation_workflow": [
+            {
+                "action": null, 
+                "actor": "admin", 
+                "comments": "", 
+                "review_state": "enabled", 
+                "time": "2026-12-03T11:49:20+00:00"
+            }
+        ]
+    }
+}]

@@ -1,0 +1,57 @@
+[{
+    "@id": "http://localhost:8081/arlon/arlon/portal_urban/codt_urbancertificatetwo/eventconfigs/affichage-du-recours", 
+    "@relative_path": "/portal_urban/codt_urbancertificatetwo/eventconfigs/affichage-du-recours", 
+    "@type": "EventConfig", 
+    "TALCondition": "python: False", 
+    "UID": "1d466f7b29a7492d92425ab39d2cbeb7", 
+    "activatedFields": [
+        "recourseDecisionDisplayDate", 
+        "displayDateEnd"
+    ], 
+    "allow_discussion": false, 
+    "created": "2026-12-03T11:41:59+00:00", 
+    "description": null, 
+    "eventDateLabel": null, 
+    "eventPortalType": "UrbanEvent", 
+    "eventType": [
+        "Products.urban.interfaces.IDisplayingTheDecisionEvent"
+    ], 
+    "id": "affichage-du-recours", 
+    "isKeyEvent": true, 
+    "is_folderish": true, 
+    "keyDates": [
+        "eventDate"
+    ], 
+    "layout": "view", 
+    "licence_url": "http://localhost:8081/arlon/arlon/portal_urban/codt_urbancertificatetwo", 
+    "lock": {
+        "locked": false, 
+        "stealable": true
+    }, 
+    "modified": "2026-12-03T11:41:59+00:00", 
+    "parent": {
+        "@id": "http://localhost:8081/arlon/arlon/portal_urban/codt_urbancertificatetwo/eventconfigs", 
+        "@type": "Folder", 
+        "UID": "99bdffcf7b3442c695670cadd700162e", 
+        "description": "", 
+        "licence_url": "http://localhost:8081/arlon/arlon/portal_urban/codt_urbancertificatetwo", 
+        "review_state": "private", 
+        "title": "Types d'\u00e9v\u00e8nements"
+    }, 
+    "review_state": "enabled", 
+    "showTitle": false, 
+    "textDefaultValues": [], 
+    "title": "Affichage du recours", 
+    "version": "current", 
+    "workflow_history": {
+        "activation_workflow": [
+            {
+                "action": null, 
+                "actor": "admin", 
+                "comments": "", 
+                "review_state": "enabled", 
+                "time": "2026-12-03T11:41:59+00:00"
+            }
+        ]
+    }
+}]
