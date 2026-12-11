@@ -1608,9 +1608,9 @@
     ], 
     "allow_discussion": false, 
     "created": "2026-02-06T14:31:34+00:00", 
-    "description": null, 
     "eventDateLabel": "Date de notification", 
     "eventPortalType": "UrbanEventInquiry", 
+    "description": "",
     "eventType": [
         "Products.urban.interfaces.IInquiryEvent", 
         "Products.urban.interfaces.ITransmitToSPWEvent"
