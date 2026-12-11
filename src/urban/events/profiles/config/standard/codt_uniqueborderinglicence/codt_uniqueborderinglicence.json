@@ -561,6 +561,7 @@
     "eventDateLabel": "Date de notification", 
     "eventPortalType": "UrbanEvent", 
     "eventType": [
+        "Products.urban.interfaces.IRecourseEvent", 
         "Products.urban.interfaces.IAppealDecisionEvent"
     ], 
     "id": "decision-recours", 
