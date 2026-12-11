@@ -13,7 +13,7 @@
     "creators": [
         "admin"
     ],
-    "description": null,
+    "description": "",
     "effective": null,
     "eventDateLabel": "Date",
     "eventPortalType": "UrbanEvent",
@@ -73,7 +73,7 @@
     "creators": [
         "admin"
     ],
-    "description": null,
+    "description": "",
     "effective": null,
     "eventDateLabel": "Date",
     "eventPortalType": "UrbanEvent",
@@ -128,7 +128,7 @@
     "creators": [
         "burletv"
     ],
-    "description": null,
+    "description": "",
     "effective": null,
     "eventDateLabel": "Date",
     "eventPortalType": "UrbanEvent",
