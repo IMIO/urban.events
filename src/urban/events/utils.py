@@ -40,12 +40,16 @@ def remove_none(data):
 
 
 def fix_description_field(data, mode):
+    """Ensure that there is not null value for description that generate an error"""
     for item in data:
-        check = not item.get("description")
-        if mode == ExistingContent.UPDATE:
+        check = False
+        if mode in (
+            ExistingContent.UPDATE,
+            ExistingContent.SKIP,
+            ExistingContent.REPLACE,
+        ):
             check = "description" in item and item["description"] is None
-
-        if check:
+        if check is True:
             item["description"] = ""
     return data
 
