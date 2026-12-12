@@ -1,0 +1,54 @@
+[{
+    "@id": "http://localhost:8081/arlon/arlon/portal_urban/envclasstwo/eventconfigs/avis-de-la-car-sur-recours", 
+    "@relative_path": "/portal_urban/envclasstwo/eventconfigs/avis-de-la-car-sur-recours", 
+    "@type": "EventConfig", 
+    "TALCondition": "python: False", 
+    "UID": "97cef4eb3e23476c80438455b7d10a8b", 
+    "activatedFields": [
+        "externalDecision"
+    ], 
+    "allow_discussion": false, 
+    "created": "2026-12-03T11:47:52+00:00", 
+    "description": null, 
+    "eventDateLabel": null, 
+    "eventPortalType": "UrbanEvent", 
+    "eventType": [
+        "Products.urban.interfaces.IOpinionRequestEvent"
+    ], 
+    "id": "avis-de-la-car-sur-recours", 
+    "isKeyEvent": true, 
+    "is_folderish": true, 
+    "keyDates": [], 
+    "layout": "view", 
+    "licence_url": "http://localhost:8081/arlon/arlon/portal_urban/envclasstwo", 
+    "lock": {
+        "locked": false, 
+        "stealable": true
+    }, 
+    "modified": "2026-12-03T11:47:52+00:00", 
+    "parent": {
+        "@id": "http://localhost:8081/arlon/arlon/portal_urban/envclasstwo/eventconfigs", 
+        "@type": "Folder", 
+        "UID": "99bdffcf7b3442c695670cadd700162e", 
+        "description": "", 
+        "licence_url": "http://localhost:8081/arlon/arlon/portal_urban/envclasstwo", 
+        "review_state": "private", 
+        "title": "Types d'\u00e9v\u00e8nements"
+    }, 
+    "review_state": "enabled", 
+    "showTitle": false, 
+    "textDefaultValues": [], 
+    "title": "Avis de la CAR sur recours", 
+    "version": "current", 
+    "workflow_history": {
+        "activation_workflow": [
+            {
+                "action": null, 
+                "actor": "admin", 
+                "comments": "", 
+                "review_state": "enabled", 
+                "time": "2026-12-03T11:47:52+00:00"
+            }
+        ]
+    }
+}]
