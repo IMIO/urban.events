@@ -56,9 +56,7 @@ def install_event_configs(event_ids, licence_types):
                 match_filename="{0}.json".format(event_id),
                 handle_existing_content=utils.ExistingContent.SKIP,
             )
-    # imported configs with a null description get '' instead of a RichTextValue
-    fix_empty_description_on_event_configs(None)
-    logger.info("upgrade done!")
+    logger.info("finished: Import of {0} event(s)".format(", ".join(event_ids)))
 
 
 def update_talcondition_on_events(context):
