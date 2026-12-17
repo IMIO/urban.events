@@ -8,6 +8,38 @@ Changelog
 
 .. towncrier release notes start
 
+1.0.6 (2026-12-17)
+------------------
+
+New features:
+
+
+- Import Misc Demand Environment events
+  [daggelpop] (URB-3670)
+- Add ordering for event configs for Article 65
+  [daggelpop] (URB-3779)
+- Add function to fix description null value in JSON
+  [jchandelle] (URB-3805)
+- Add here/mayAddTransferOfLicenceEvent TAL condition on cession event configs
+  and add the missing codt_uniquelicence event configs in the Liege profile
+  [WBoudabous] (URB-3826)
+- Refactor event config import in upgrade steps into a shared install_event_configs method
+  Add appeal event configs (depot, accuse de reception, affichage, analyse, avis de la CAR, renonciation) for all CODT and environmental licences, and set the decision of appeal marker on recourse decision events
+  [WBoudabous] (URB-3874)
+
+
+Bug fixes:
+
+
+- Replace null description in event configs
+  [daggelpop] (URB-3767)
+- Change `description` value to empty string
+  Fix event import function
+  [jchandelle] (URB-3805)
+- Translate the abandon register modification event config title 
+  [WBoudabous] (URB-3914)
+
+
 1.0.5 (2026-11-26)
 ------------------
 
