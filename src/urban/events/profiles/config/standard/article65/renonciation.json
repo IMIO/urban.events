@@ -11,7 +11,7 @@
     "eventDateLabel": null, 
     "eventPortalType": "UrbanEvent", 
     "eventType": [
-        "Products.urban.interfaces.IAbandonEvent"
+        "Products.urban.interfaces.IRenunciationEvent"
     ], 
     "id": "renonciation", 
     "isKeyEvent": true, 

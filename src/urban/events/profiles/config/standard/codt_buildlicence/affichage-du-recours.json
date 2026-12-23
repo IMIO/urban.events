@@ -14,7 +14,7 @@
     "eventDateLabel": null, 
     "eventPortalType": "UrbanEvent", 
     "eventType": [
-        "Products.urban.interfaces.IDisplayingTheDecisionEvent"
+        "Products.urban.interfaces.IAppealDisplayEvent"
     ], 
     "id": "affichage-du-recours", 
     "isKeyEvent": true, 

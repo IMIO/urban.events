@@ -13,7 +13,8 @@
     "eventDateLabel": null, 
     "eventPortalType": "UrbanEvent", 
     "eventType": [
-        "Products.urban.interfaces.IRecourseEvent"
+        "Products.urban.interfaces.IRecourseEvent", 
+        "Products.urban.interfaces.IAppealDepositEvent"
     ], 
     "id": "depot-d2019un-recours", 
     "isKeyEvent": true, 

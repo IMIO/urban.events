@@ -207,4 +207,13 @@
     profile="urban.events:default"
     />
 
+  <genericsetup:upgradeStep
+    title="Replace shared markers on appeal events"
+    description=""
+    source="1019"
+    destination="1020"
+    handler=".migrations.replace_shared_markers_on_appeal_events"
+    profile="urban.events:default"
+    />
+
 </configure>
