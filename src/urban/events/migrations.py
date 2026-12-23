@@ -30,6 +30,26 @@ APPEAL_LICENCE_TYPES = [
 ]
 DECISION_OF_APPEAL_EVENT_IDS = ["decision-recours", "decision-du-recours"]
 DECISION_OF_APPEAL_MARKER = "Products.urban.interfaces.IAppealDecisionEvent"
+# appeal event configs sharing a marker with another event config: the NOTICe
+# import looks the event config up by marker and could pick the wrong one
+APPEAL_MARKER_REPLACEMENTS = {
+    "renonciation": (
+        "Products.urban.interfaces.IAbandonEvent",
+        "Products.urban.interfaces.IRenunciationEvent",
+    ),
+    "affichage-du-recours": (
+        "Products.urban.interfaces.IDisplayingTheDecisionEvent",
+        "Products.urban.interfaces.IAppealDisplayEvent",
+    ),
+    "avis-de-la-car-sur-recours": (
+        "Products.urban.interfaces.IOpinionRequestEvent",
+        "Products.urban.interfaces.IAppealOpinionEvent",
+    ),
+}
+# the appeal deposit keeps IRecourseEvent (used by getLastRecourse) and gets
+# a dedicated marker for the NOTICe import
+APPEAL_DEPOSIT_EVENT_ID = "depot-d2019un-recours"
+APPEAL_DEPOSIT_MARKER = "Products.urban.interfaces.IAppealDepositEvent"
 
 
 def install_event_configs(event_ids, licence_types):
