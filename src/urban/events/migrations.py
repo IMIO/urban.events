@@ -30,6 +30,13 @@ APPEAL_LICENCE_TYPES = [
 ]
 DECISION_OF_APPEAL_EVENT_IDS = ["decision-recours", "decision-du-recours"]
 DECISION_OF_APPEAL_MARKER = "Products.urban.interfaces.IAppealDecisionEvent"
+# appeal key events created without key date: the licence view shows them
+# with an empty label and never displays their date
+APPEAL_EVENT_IDS_WITHOUT_KEY_DATE = [
+    "depot-d2019un-recours",
+    "avis-de-la-car-sur-recours",
+    "renonciation",
+]
 
 
 def install_event_configs(event_ids, licence_types):
@@ -298,6 +305,41 @@ def install_appeal_event_config(context):
     )
 
 
+def install_decision_of_appeal_event_config(context):
+    # environmental licences already name this event "decision-du-recours"
+    env_licence_types = ["envclassone", "envclasstwo"]
+    install_event_configs(
+        event_ids="decision-du-recours",
+        licence_types=env_licence_types,
+    )
+    install_event_configs(
+        event_ids="decision-recours",
+        licence_types=[
+            licence_type
+            for licence_type in APPEAL_LICENCE_TYPES
+            if licence_type not in env_licence_types
+        ],
+    )
+
+
+def update_key_dates_on_appeal_display_event(context):
+    logger.info("starting : Set display dates as key dates on appeal display events")
+    brains = api.content.find(
+        context=api.portal.get_tool("portal_urban"),
+        id="affichage-du-recours",
+        portal_type="EventConfig",
+    )
+    for brain in brains:
+        obj = brain.getObject()
+        # keep key dates customized on the site
+        if tuple(obj.keyDates or ()) not in ((), ("eventDate",)):
+            continue
+        obj.keyDates = ("recourseDecisionDisplayDate", "displayDateEnd")
+        logger.info("Update {0}".format(obj.absolute_url()))
+
+    logger.info("upgrade done!")
+
+
 def update_marker_on_decision_recours_event(context):
     logger.info("starting : Set decision of appeal marker on recourse decision events")
     brains = api.content.find(
@@ -358,3 +400,36 @@ def reorder_article_65_events(context):
     )
 
     logger.info("upgrade done!")
+
+
+def set_key_date_on_appeal_events(context):
+    logger.info("starting : Set the event date as key date on appeal events")
+    brains = api.content.find(
+        context=api.portal.get_tool("portal_urban"),
+        id=APPEAL_EVENT_IDS_WITHOUT_KEY_DATE,
+        portal_type="EventConfig",
+    )
+    for brain in brains:
+        obj = brain.getObject()
+        if obj.getKeyDates():
+            continue
+        obj.keyDates = ("eventDate",)
+        obj.reindexObject()
+        logger.info("Update {0}".format(obj.absolute_url()))
+
+    logger.info("upgrade done!")
+
+
+def order_appeal_events(context):
+    logger.info("starting : Order appeal events")
+    utils.order_all_appeal_event_configs(
+        api.portal.get_tool("portal_urban"), APPEAL_LICENCE_TYPES
+    )
+
+    logger.info("upgrade done!")
+
+
+def update_appeal_events(context):
+    update_key_dates_on_appeal_display_event(context)
+    set_key_date_on_appeal_events(context)
+    order_appeal_events(context)

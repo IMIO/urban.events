@@ -207,4 +207,22 @@
     profile="urban.events:default"
     />
 
+  <genericsetup:upgradeStep
+    title="Import decision of appeal events"
+    description=""
+    source="1020"
+    destination="1021"
+    handler=".migrations.install_decision_of_appeal_event_config"
+    profile="urban.events:default"
+    />
+
+  <genericsetup:upgradeStep
+    title="Set key dates on appeal events and order them"
+    description=""
+    source="1021"
+    destination="1022"
+    handler=".migrations.update_appeal_events"
+    profile="urban.events:default"
+    />
+
 </configure>

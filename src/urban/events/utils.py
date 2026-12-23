@@ -310,3 +310,41 @@ def import_all_config(
                 filter_ordering=filter_ordering,
                 item_to_order=item_to_order,
             )
+
+
+# business order of the appeal event configs, both ids of the decision
+# included (environmental licences name it "decision-du-recours")
+APPEAL_EVENT_CONFIGS_ORDER = [
+    "depot-d2019un-recours",
+    "accuse-de-reception-recours",
+    "analyse-du-recours",
+    "avis-de-la-car-sur-recours",
+    "decision-recours",
+    "decision-du-recours",
+    "affichage-du-recours",
+    "renonciation",
+]
+
+
+def order_appeal_event_configs(folder):
+    """Put the appeal event configs of `folder` in their business order,
+    starting at the position of the first one, without moving the others."""
+    existing_ids = folder.objectIds()
+    ids = [id_ for id_ in APPEAL_EVENT_CONFIGS_ORDER if id_ in existing_ids]
+    if not ids:
+        return
+    start = min(folder.getObjectPosition(id_) for id_ in ids)
+    for offset, id_ in enumerate(ids):
+        folder.moveObjectToPosition(id_, start + offset)
+
+
+def order_all_appeal_event_configs(
+    portal_urban, licence_types, config_folder_id="eventconfigs"
+):
+    for licence_type in licence_types:
+        if licence_type not in portal_urban.objectIds():
+            continue
+        licence_config = portal_urban[licence_type]
+        if config_folder_id not in licence_config.objectIds():
+            continue
+        order_appeal_event_configs(licence_config[config_folder_id])
