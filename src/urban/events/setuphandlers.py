@@ -2,7 +2,9 @@
 from Products.CMFPlone.interfaces import INonInstallable
 from plone import api
 from zope.interface import implementer
+from urban.events.migrations import APPEAL_LICENCE_TYPES
 from urban.events.utils import import_all_config
+from urban.events.utils import order_all_appeal_event_configs
 
 import os
 
@@ -36,6 +38,10 @@ def post_install(context):
             config_folder_id,
             id_replacements=replacements,
         )
+    # the json files are imported in file system order
+    order_all_appeal_event_configs(
+        portal_urban, APPEAL_LICENCE_TYPES, config_folder_id
+    )
 
 
 def uninstall(context):

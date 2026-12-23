@@ -18,7 +18,9 @@
     "id": "depot-d2019un-recours", 
     "isKeyEvent": true, 
     "is_folderish": true, 
-    "keyDates": [], 
+    "keyDates": [
+        "eventDate"
+    ], 
     "layout": "view", 
     "licence_url": "http://localhost:8081/arlon/arlon/portal_urban/codt_urbancertificatetwo", 
     "lock": {

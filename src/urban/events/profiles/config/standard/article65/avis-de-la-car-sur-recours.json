@@ -18,7 +18,9 @@
     "id": "avis-de-la-car-sur-recours", 
     "isKeyEvent": true, 
     "is_folderish": true, 
-    "keyDates": [], 
+    "keyDates": [
+        "eventDate"
+    ], 
     "layout": "view", 
     "licence_url": "http://localhost:8081/arlon/arlon/portal_urban/article65", 
     "lock": {
