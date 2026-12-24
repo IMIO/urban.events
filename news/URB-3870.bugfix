@@ -1,0 +1,3 @@
+Give appeal event configs dedicated markers, so the NOTICe import can no longer pick the wrong event config: `IAbandonEvent` replaced by `IRenunciationEvent` on `renonciation`, `IDisplayingTheDecisionEvent` by `IAppealDisplayEvent` on `affichage-du-recours`, `IOpinionRequestEvent` by `IAppealOpinionEvent` on `avis-de-la-car-sur-recours`, and `IAppealDepositEvent` added on `depot-d2019un-recours`
+[WBoudabous]
+

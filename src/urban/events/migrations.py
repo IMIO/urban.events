@@ -358,3 +358,43 @@ def reorder_article_65_events(context):
     )
 
     logger.info("upgrade done!")
+
+
+def replace_shared_markers_on_appeal_events(context):
+    logger.info("starting : Replace shared markers on appeal events")
+
+    replacements_mapping = {
+        "renonciation": {
+            "old": "Products.urban.interfaces.IAbandonEvent",
+            "new": "Products.urban.interfaces.IAppealRenunciationEvent",
+        },
+        "affichage-du-recours": {
+            "old": "Products.urban.interfaces.IDisplayingTheDecisionEvent",
+            "new": "Products.urban.interfaces.IAppealDisplayEvent",
+        },
+        "avis-de-la-car-sur-recours": {
+            "old": "Products.urban.interfaces.IOpinionRequestEvent",
+            "new": "Products.urban.interfaces.IAppealOpinionEvent",
+        },
+        "depot-d2019un-recours": {
+            "old": None,
+            "new": "Products.urban.interfaces.IAppealDepositEvent",
+        },
+    }
+
+    for id, values in replacements_mapping.items():
+        brains = api.content.find(
+            context=api.portal.get_tool("portal_urban"),
+            id=id,
+            portal_type="EventConfig",
+        )
+        for brain in brains:
+            config = brain.getObject()
+            utils.update_config_event_types(
+                config,
+                new_event_types=values["new"],
+                old_event_types=values["old"],
+            )
+            logger.info("Update {0}".format(config.absolute_url()))
+
+    logger.info("upgrade done!")

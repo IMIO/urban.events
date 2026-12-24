@@ -13,7 +13,7 @@
     "eventDateLabel": null, 
     "eventPortalType": "UrbanEvent", 
     "eventType": [
-        "Products.urban.interfaces.IOpinionRequestEvent"
+        "Products.urban.interfaces.IAppealOpinionEvent"
     ], 
     "id": "avis-de-la-car-sur-recours", 
     "isKeyEvent": true, 
