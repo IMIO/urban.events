@@ -30,26 +30,6 @@ APPEAL_LICENCE_TYPES = [
 ]
 DECISION_OF_APPEAL_EVENT_IDS = ["decision-recours", "decision-du-recours"]
 DECISION_OF_APPEAL_MARKER = "Products.urban.interfaces.IAppealDecisionEvent"
-# appeal event configs sharing a marker with another event config: the NOTICe
-# import looks the event config up by marker and could pick the wrong one
-APPEAL_MARKER_REPLACEMENTS = {
-    "renonciation": (
-        "Products.urban.interfaces.IAbandonEvent",
-        "Products.urban.interfaces.IAppealRenunciationEvent",
-    ),
-    "affichage-du-recours": (
-        "Products.urban.interfaces.IDisplayingTheDecisionEvent",
-        "Products.urban.interfaces.IAppealDisplayEvent",
-    ),
-    "avis-de-la-car-sur-recours": (
-        "Products.urban.interfaces.IOpinionRequestEvent",
-        "Products.urban.interfaces.IAppealOpinionEvent",
-    ),
-}
-# the appeal deposit keeps IRecourseEvent (used by getLastRecourse) and gets
-# a dedicated marker for the NOTICe import
-APPEAL_DEPOSIT_EVENT_ID = "depot-d2019un-recours"
-APPEAL_DEPOSIT_MARKER = "Products.urban.interfaces.IAppealDepositEvent"
 
 
 def install_event_configs(event_ids, licence_types):
@@ -382,26 +362,39 @@ def reorder_article_65_events(context):
 
 def replace_shared_markers_on_appeal_events(context):
     logger.info("starting : Replace shared markers on appeal events")
-    brains = api.content.find(
-        context=api.portal.get_tool("portal_urban"),
-        id=list(APPEAL_MARKER_REPLACEMENTS) + [APPEAL_DEPOSIT_EVENT_ID],
-        portal_type="EventConfig",
-    )
-    for brain in brains:
-        obj = brain.getObject()
-        if obj.id == APPEAL_DEPOSIT_EVENT_ID:
-            old_marker, new_marker = None, APPEAL_DEPOSIT_MARKER
-        else:
-            old_marker, new_marker = APPEAL_MARKER_REPLACEMENTS[obj.id]
-        event_types = [
-            event_type for event_type in obj.eventType or [] if event_type != old_marker
-        ]
-        if new_marker not in event_types:
-            event_types.append(new_marker)
-        if tuple(event_types) == tuple(obj.eventType or []):
-            continue
-        obj.eventType = tuple(event_types)
-        obj.reindexObject()
-        logger.info("Update {0}".format(obj.absolute_url()))
+
+    replacements_mapping = {
+        "renonciation": {
+            "old": "Products.urban.interfaces.IAbandonEvent",
+            "new": "Products.urban.interfaces.IAppealRenunciationEvent",
+        },
+        "affichage-du-recours": {
+            "old": "Products.urban.interfaces.IDisplayingTheDecisionEvent",
+            "new": "Products.urban.interfaces.IAppealDisplayEvent",
+        },
+        "avis-de-la-car-sur-recours": {
+            "old": "Products.urban.interfaces.IOpinionRequestEvent",
+            "new": "Products.urban.interfaces.IAppealOpinionEvent",
+        },
+        "depot-d2019un-recours": {
+            "old": None,
+            "new": "Products.urban.interfaces.IAppealDepositEvent",
+        },
+    }
+
+    for id, values in replacements_mapping.items():
+        brains = api.content.find(
+            context=api.portal.get_tool("portal_urban"),
+            id=id,
+            portal_type="EventConfig",
+        )
+        for brain in brains:
+            config = brain.getObject()
+            utils.update_config_event_types(
+                config,
+                new_event_types=values["new"],
+                old_event_types=values["old"],
+            )
+            logger.info("Update {0}".format(config.absolute_url()))
 
     logger.info("upgrade done!")

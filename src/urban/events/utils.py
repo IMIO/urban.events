@@ -310,3 +310,27 @@ def import_all_config(
                 filter_ordering=filter_ordering,
                 item_to_order=item_to_order,
             )
+
+
+def update_config_event_types(config, new_event_types=None, old_event_types=None):
+    if old_event_types is None:
+        old_event_types = []
+    if not isinstance(old_event_types, (list, tuple)):
+        old_event_types = [old_event_types]
+    if new_event_types is None:
+        new_event_types = []
+    if not isinstance(new_event_types, (list, tuple)):
+        new_event_types = [new_event_types]
+
+    event_types = [
+        event_type
+        for event_type in config.eventType or []
+        if event_type not in old_event_types
+    ]
+
+    for event_type in new_event_types:
+        if event_type not in event_types:
+            event_types.append(event_type)
+
+    config.eventType = tuple(event_types)
+    config.reindexObject()
