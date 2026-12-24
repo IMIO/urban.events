@@ -35,7 +35,7 @@ DECISION_OF_APPEAL_MARKER = "Products.urban.interfaces.IAppealDecisionEvent"
 APPEAL_MARKER_REPLACEMENTS = {
     "renonciation": (
         "Products.urban.interfaces.IAbandonEvent",
-        "Products.urban.interfaces.IRenunciationEvent",
+        "Products.urban.interfaces.IAppealRenunciationEvent",
     ),
     "affichage-du-recours": (
         "Products.urban.interfaces.IDisplayingTheDecisionEvent",
