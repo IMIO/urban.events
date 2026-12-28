@@ -1,0 +1,52 @@
+[
+    {
+        "order": 0,
+        "path": "/urbanisme/portal_urban/codt_buildlicence/eventconfigs/en-attente-de-paiement-de-lamende",
+        "uuid": "ec6187d6b8d1443eaca5772f33f2f332"
+    },
+    {
+        "order": 1,
+        "path": "/urbanisme/portal_urban/codt_buildlicence/eventconfigs/intention-de-depot-de-plans-modifies",
+        "uuid": "f88a3eb4f971422ab63c8154563e82a3"
+    },
+    {
+        "order": 2,
+        "path": "/urbanisme/portal_urban/codt_buildlicence/eventconfigs/recepisse-de-plans-modificatifs",
+        "uuid": "01d3eec4cd5a4d0b9845f3aed820563f"
+    },
+    {
+        "order": 3,
+        "path": "/urbanisme/portal_urban/codt_buildlicence/eventconfigs/depot-d2019un-recours",
+        "uuid": "ae0043ad00ba4c41a65c6eddf954d2b3"
+    },
+    {
+        "order": 4,
+        "path": "/urbanisme/portal_urban/codt_buildlicence/eventconfigs/accuse-de-reception-recours",
+        "uuid": "7ad8dded6c254c76bd7962cae5de347b"
+    },
+    {
+        "order": 5,
+        "path": "/urbanisme/portal_urban/codt_buildlicence/eventconfigs/analyse-du-recours",
+        "uuid": "f625e79848a9441988a2aeecd2be7f68"
+    },
+    {
+        "order": 6,
+        "path": "/urbanisme/portal_urban/codt_buildlicence/eventconfigs/avis-de-la-car-sur-recours",
+        "uuid": "97cef4eb3e23476c80438455b7d10a8b"
+    },
+    {
+        "order": 7,
+        "path": "/urbanisme/portal_urban/codt_buildlicence/eventconfigs/decision-recours",
+        "uuid": "92521f54f8c44198a59fa5520840d04e"
+    },
+    {
+        "order": 8,
+        "path": "/urbanisme/portal_urban/codt_buildlicence/eventconfigs/affichage-du-recours",
+        "uuid": "1d466f7b29a7492d92425ab39d2cbeb7"
+    },
+    {
+        "order": 9,
+        "path": "/urbanisme/portal_urban/codt_buildlicence/eventconfigs/renonciation",
+        "uuid": "32acab79f3d34d7ab0fe9b70811b9ab8"
+    }
+]
