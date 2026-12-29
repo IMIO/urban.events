@@ -2,9 +2,7 @@
 from Products.CMFPlone.interfaces import INonInstallable
 from plone import api
 from zope.interface import implementer
-from urban.events.migrations import APPEAL_LICENCE_TYPES
 from urban.events.utils import import_all_config
-from urban.events.utils import order_all_appeal_event_configs
 
 import os
 
@@ -31,6 +29,8 @@ def post_install(context):
     if config_folder_id not in portal_urban.codt_buildlicence.keys():
         config_folder_id = "eventconfigs"
         replacements = [("urbaneventtypes", config_folder_id)]
+    # import_all_config also orders the imported content with the *_ordering.json
+    # files of the profile
     for config in configs:
         import_all_config(
             "./profiles/config/{0}".format(config),
@@ -38,10 +38,6 @@ def post_install(context):
             config_folder_id,
             id_replacements=replacements,
         )
-    # the json files are imported in file system order
-    order_all_appeal_event_configs(
-        portal_urban, APPEAL_LICENCE_TYPES, config_folder_id
-    )
 
 
 def uninstall(context):

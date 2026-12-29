@@ -461,10 +461,48 @@ def set_key_date_on_appeal_events(context):
 
 
 def order_appeal_events(context):
+    """Order the event configs of the appeal licence types"""
     logger.info("starting : Order appeal events")
-    utils.order_all_appeal_event_configs(
-        api.portal.get_tool("portal_urban"), APPEAL_LICENCE_TYPES
-    )
+
+    directory_path = os.path.dirname(os.path.realpath(__file__))
+    portal_urban = api.portal.get_tool("portal_urban")
+    if "liege" in utils.get_configs():
+        cfg_folder = "liege"
+    else:
+        cfg_folder = "standard"
+
+    for licence_type in APPEAL_LICENCE_TYPES:
+        base_json_path = "./profiles/config/{0}/{1}/{1}_ordering.json".format(
+            cfg_folder,
+            licence_type,
+        )
+        ordering_json_path = os.path.normpath(
+            os.path.join(directory_path, base_json_path)
+        )
+        if not os.path.isfile(ordering_json_path):
+            logger.info("No ordering file for {0}".format(licence_type))
+            continue
+        if licence_type not in portal_urban.objectIds():
+            logger.info("No {0} in portal_urban".format(licence_type))
+            continue
+
+        licence_config = portal_urban[licence_type]
+        folder_ids = licence_config.objectIds()
+        # the event configs of older sites live in a folder called "urbaneventtypes"
+        if "urbaneventtypes" in folder_ids:
+            config_folder_id = "urbaneventtypes"
+        else:
+            config_folder_id = "eventconfigs"
+        if config_folder_id not in folder_ids:
+            logger.info("No event configs for {0}".format(licence_type))
+            continue
+
+        utils.ordering_content(
+            json_path=ordering_json_path,
+            context="/".join(licence_config[config_folder_id].getPhysicalPath()),
+            # the ordering files always reference the "eventconfigs" folder
+            id_replacements=[("eventconfigs", config_folder_id)],
+        )
 
     logger.info("upgrade done!")
 
