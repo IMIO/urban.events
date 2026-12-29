@@ -322,31 +322,44 @@ def install_decision_of_appeal_event_config(context):
     )
 
 
-def update_key_dates_on_appeal_display_event(context):
-    logger.info("starting : Set display dates as key dates on appeal display events")
-    brains = api.content.find(
-        context=api.portal.get_tool("portal_urban"),
-        id="affichage-du-recours",
+def find_appeal_event_configs(event_ids):
+    """Find the appeal event configs"""
+    portal_urban = api.portal.get_tool("portal_urban")
+    root = "/".join(portal_urban.getPhysicalPath())
+    return api.content.find(
+        context=portal_urban,
+        id=event_ids,
         portal_type="EventConfig",
+        path={
+            "query": [
+                "{0}/{1}".format(root, licence_type)
+                for licence_type in APPEAL_LICENCE_TYPES
+            ]
+        },
     )
+
+
+def update_key_dates_on_appeal_display_event(context):
+    expected_key_dates = ("recourseDecisionDisplayDate", "displayDateEnd")
+    brains = find_appeal_event_configs("affichage-du-recours")
     for brain in brains:
         obj = brain.getObject()
-        # keep key dates customized on the site
-        if tuple(obj.keyDates or ()) not in ((), ("eventDate",)):
+        key_dates = list(obj.keyDates or ())
+        if key_dates and "eventDate" not in key_dates:
+            # keep the key dates that were already updated
             continue
-        obj.keyDates = ("recourseDecisionDisplayDate", "displayDateEnd")
+        # replace the stale eventDate, keeping any other updated values
+        key_dates = [key_date for key_date in key_dates if key_date != "eventDate"]
+        for display_key_date in expected_key_dates:
+            if display_key_date not in key_dates:
+                key_dates.append(display_key_date)
+        obj.keyDates = tuple(key_dates)
         logger.info("Update {0}".format(obj.absolute_url()))
-
-    logger.info("upgrade done!")
 
 
 def update_marker_on_decision_recours_event(context):
     logger.info("starting : Set decision of appeal marker on recourse decision events")
-    brains = api.content.find(
-        context=api.portal.get_tool("portal_urban"),
-        id=DECISION_OF_APPEAL_EVENT_IDS,
-        portal_type="EventConfig",
-    )
+    brains = find_appeal_event_configs(DECISION_OF_APPEAL_EVENT_IDS)
     for brain in brains:
         obj = brain.getObject()
         # add the decision of appeal marker, keeping the existing ones
@@ -443,27 +456,23 @@ def replace_shared_markers_on_appeal_events(context):
 
 
 def set_key_date_on_appeal_events(context):
-    logger.info("starting : Set the event date as key date on appeal events")
-    brains = api.content.find(
-        context=api.portal.get_tool("portal_urban"),
-        id=APPEAL_EVENT_IDS_WITHOUT_KEY_DATE,
-        portal_type="EventConfig",
+    # the decision of appeal configs of sites that already had them need the
+    # same key date as the ones this version installs
+    brains = find_appeal_event_configs(
+        APPEAL_EVENT_IDS_WITHOUT_KEY_DATE + DECISION_OF_APPEAL_EVENT_IDS
     )
     for brain in brains:
         obj = brain.getObject()
-        if obj.getKeyDates():
+        if tuple(obj.keyDates or ()):
+            # keep the key dates that were already updated
             continue
         obj.keyDates = ("eventDate",)
         obj.reindexObject()
         logger.info("Update {0}".format(obj.absolute_url()))
 
-    logger.info("upgrade done!")
-
 
 def order_appeal_events(context):
     """Order the event configs of the appeal licence types"""
-    logger.info("starting : Order appeal events")
-
     directory_path = os.path.dirname(os.path.realpath(__file__))
     portal_urban = api.portal.get_tool("portal_urban")
     if "liege" in utils.get_configs():
@@ -504,10 +513,10 @@ def order_appeal_events(context):
             id_replacements=[("eventconfigs", config_folder_id)],
         )
 
-    logger.info("upgrade done!")
-
 
 def update_appeal_events(context):
+    logger.info("starting : Set key dates on appeal events and order them")
     update_key_dates_on_appeal_display_event(context)
     set_key_date_on_appeal_events(context)
     order_appeal_events(context)
+    logger.info("upgrade done!")
