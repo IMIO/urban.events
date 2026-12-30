@@ -30,6 +30,13 @@ APPEAL_LICENCE_TYPES = [
 ]
 DECISION_OF_APPEAL_EVENT_IDS = ["decision-recours", "decision-du-recours"]
 DECISION_OF_APPEAL_MARKER = "Products.urban.interfaces.IAppealDecisionEvent"
+# appeal key events created without key date: the licence view shows them
+# with an empty label and never displays their date
+APPEAL_EVENT_IDS_WITHOUT_KEY_DATE = [
+    "depot-d2019un-recours",
+    "avis-de-la-car-sur-recours",
+    "renonciation",
+]
 
 
 def install_event_configs(event_ids, licence_types):
@@ -298,13 +305,61 @@ def install_appeal_event_config(context):
     )
 
 
+def install_decision_of_appeal_event_config(context):
+    # environmental licences already name this event "decision-du-recours"
+    env_licence_types = ["envclassone", "envclasstwo"]
+    install_event_configs(
+        event_ids="decision-du-recours",
+        licence_types=env_licence_types,
+    )
+    install_event_configs(
+        event_ids="decision-recours",
+        licence_types=[
+            licence_type
+            for licence_type in APPEAL_LICENCE_TYPES
+            if licence_type not in env_licence_types
+        ],
+    )
+
+
+def find_appeal_event_configs(event_ids):
+    """Find the appeal event configs"""
+    portal_urban = api.portal.get_tool("portal_urban")
+    root = "/".join(portal_urban.getPhysicalPath())
+    return api.content.find(
+        context=portal_urban,
+        id=event_ids,
+        portal_type="EventConfig",
+        path={
+            "query": [
+                "{0}/{1}".format(root, licence_type)
+                for licence_type in APPEAL_LICENCE_TYPES
+            ]
+        },
+    )
+
+
+def update_key_dates_on_appeal_display_event(context):
+    expected_key_dates = ("recourseDecisionDisplayDate", "displayDateEnd")
+    brains = find_appeal_event_configs("affichage-du-recours")
+    for brain in brains:
+        obj = brain.getObject()
+        key_dates = list(obj.keyDates or ())
+        if key_dates and "eventDate" not in key_dates:
+            # keep the key dates that were already updated
+            continue
+        # replace the stale eventDate, keeping any other updated values
+        key_dates = [key_date for key_date in key_dates if key_date != "eventDate"]
+        for display_key_date in expected_key_dates:
+            if display_key_date not in key_dates:
+                key_dates.append(display_key_date)
+        obj.keyDates = tuple(key_dates)
+        logger.info("Update {0}".format(obj.absolute_url()))
+
+
 def update_marker_on_decision_recours_event(context):
     logger.info("starting : Set decision of appeal marker on recourse decision events")
-    brains = api.content.find(
-        context=api.portal.get_tool("portal_urban"),
-        id=DECISION_OF_APPEAL_EVENT_IDS,
-        portal_type="EventConfig",
-    )
+    brains = find_appeal_event_configs(DECISION_OF_APPEAL_EVENT_IDS)
     for brain in brains:
         obj = brain.getObject()
         # add the decision of appeal marker, keeping the existing ones
@@ -397,4 +452,71 @@ def replace_shared_markers_on_appeal_events(context):
             )
             logger.info("Update {0}".format(config.absolute_url()))
 
+    logger.info("upgrade done!")
+
+
+def set_key_date_on_appeal_events(context):
+    # the decision of appeal configs of sites that already had them need the
+    # same key date as the ones this version installs
+    brains = find_appeal_event_configs(
+        APPEAL_EVENT_IDS_WITHOUT_KEY_DATE + DECISION_OF_APPEAL_EVENT_IDS
+    )
+    for brain in brains:
+        obj = brain.getObject()
+        if tuple(obj.keyDates or ()):
+            # keep the key dates that were already updated
+            continue
+        obj.keyDates = ("eventDate",)
+        obj.reindexObject()
+        logger.info("Update {0}".format(obj.absolute_url()))
+
+
+def order_appeal_events(context):
+    """Order the event configs of the appeal licence types"""
+    directory_path = os.path.dirname(os.path.realpath(__file__))
+    portal_urban = api.portal.get_tool("portal_urban")
+    if "liege" in utils.get_configs():
+        cfg_folder = "liege"
+    else:
+        cfg_folder = "standard"
+
+    for licence_type in APPEAL_LICENCE_TYPES:
+        base_json_path = "./profiles/config/{0}/{1}/{1}_ordering.json".format(
+            cfg_folder,
+            licence_type,
+        )
+        ordering_json_path = os.path.normpath(
+            os.path.join(directory_path, base_json_path)
+        )
+        if not os.path.isfile(ordering_json_path):
+            logger.info("No ordering file for {0}".format(licence_type))
+            continue
+        if licence_type not in portal_urban.objectIds():
+            logger.info("No {0} in portal_urban".format(licence_type))
+            continue
+
+        licence_config = portal_urban[licence_type]
+        folder_ids = licence_config.objectIds()
+        # the event configs of older sites live in a folder called "urbaneventtypes"
+        if "urbaneventtypes" in folder_ids:
+            config_folder_id = "urbaneventtypes"
+        else:
+            config_folder_id = "eventconfigs"
+        if config_folder_id not in folder_ids:
+            logger.info("No event configs for {0}".format(licence_type))
+            continue
+
+        utils.ordering_content(
+            json_path=ordering_json_path,
+            context="/".join(licence_config[config_folder_id].getPhysicalPath()),
+            # the ordering files always reference the "eventconfigs" folder
+            id_replacements=[("eventconfigs", config_folder_id)],
+        )
+
+
+def update_appeal_events(context):
+    logger.info("starting : Set key dates on appeal events and order them")
+    update_key_dates_on_appeal_display_event(context)
+    set_key_date_on_appeal_events(context)
+    order_appeal_events(context)
     logger.info("upgrade done!")

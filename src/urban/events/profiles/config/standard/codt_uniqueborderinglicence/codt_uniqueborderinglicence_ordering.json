@@ -170,13 +170,58 @@
         "uuid": "a9b20f16a5d04641a03a1f60ce171327"
     }, 
     {
-        "order": 13, 
-        "path": "/urbanisme/portal_urban/codt_uniqueborderinglicence/eventconfigs/decision-recours", 
-        "uuid": "2eb763eaa3064603afcaa1f82c03fc98"
-    }, 
-    {
-        "order": 14, 
-        "path": "/urbanisme/portal_urban/codt_uniqueborderinglicence/eventconfigs/config-opinion-request", 
+        "order": 13,
+        "path": "/urbanisme/portal_urban/codt_uniqueborderinglicence/eventconfigs/config-opinion-request",
         "uuid": "ff0d24b3498c419c84663e58670b71be"
+    },
+    {
+        "order": 14,
+        "path": "/urbanisme/portal_urban/codt_uniqueborderinglicence/eventconfigs/abandon-register-modification",
+        "uuid": "10a91dcafea5480dbcdcda10672e4e5b"
+    },
+    {
+        "order": 15,
+        "path": "/urbanisme/portal_urban/codt_uniqueborderinglicence/eventconfigs/constitution-de-surete",
+        "uuid": "76729fc4458b4658a6e9804e0151d8be"
+    },
+    {
+        "order": 16,
+        "path": "/urbanisme/portal_urban/codt_uniqueborderinglicence/eventconfigs/decision-registre-modifications",
+        "uuid": "1953933da94345bcaa27e4b96b823109"
+    },
+    {
+        "order": 17,
+        "path": "/urbanisme/portal_urban/codt_uniqueborderinglicence/eventconfigs/depot-d2019un-recours",
+        "uuid": "ae0043ad00ba4c41a65c6eddf954d2b3"
+    },
+    {
+        "order": 18,
+        "path": "/urbanisme/portal_urban/codt_uniqueborderinglicence/eventconfigs/accuse-de-reception-recours",
+        "uuid": "7ad8dded6c254c76bd7962cae5de347b"
+    },
+    {
+        "order": 19,
+        "path": "/urbanisme/portal_urban/codt_uniqueborderinglicence/eventconfigs/analyse-du-recours",
+        "uuid": "f625e79848a9441988a2aeecd2be7f68"
+    },
+    {
+        "order": 20,
+        "path": "/urbanisme/portal_urban/codt_uniqueborderinglicence/eventconfigs/avis-de-la-car-sur-recours",
+        "uuid": "97cef4eb3e23476c80438455b7d10a8b"
+    },
+    {
+        "order": 21,
+        "path": "/urbanisme/portal_urban/codt_uniqueborderinglicence/eventconfigs/decision-recours",
+        "uuid": "2eb763eaa3064603afcaa1f82c03fc98"
+    },
+    {
+        "order": 22,
+        "path": "/urbanisme/portal_urban/codt_uniqueborderinglicence/eventconfigs/affichage-du-recours",
+        "uuid": "1d466f7b29a7492d92425ab39d2cbeb7"
+    },
+    {
+        "order": 23,
+        "path": "/urbanisme/portal_urban/codt_uniqueborderinglicence/eventconfigs/renonciation",
+        "uuid": "32acab79f3d34d7ab0fe9b70811b9ab8"
     }
 ]

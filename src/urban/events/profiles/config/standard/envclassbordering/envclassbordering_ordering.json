@@ -73,5 +73,40 @@
         "order": 5, 
         "path": "/urbanisme/portal_urban/envclassbordering/eventconfigs/affichage-decision", 
         "uuid": "7fe2299ccc5d4de9b8a9d49bdd8d228d"
+    },
+    {
+        "order": 6,
+        "path": "/urbanisme/portal_urban/envclassbordering/eventconfigs/depot-d2019un-recours",
+        "uuid": "ae0043ad00ba4c41a65c6eddf954d2b3"
+    },
+    {
+        "order": 7,
+        "path": "/urbanisme/portal_urban/envclassbordering/eventconfigs/accuse-de-reception-recours",
+        "uuid": "7ad8dded6c254c76bd7962cae5de347b"
+    },
+    {
+        "order": 8,
+        "path": "/urbanisme/portal_urban/envclassbordering/eventconfigs/analyse-du-recours",
+        "uuid": "f625e79848a9441988a2aeecd2be7f68"
+    },
+    {
+        "order": 9,
+        "path": "/urbanisme/portal_urban/envclassbordering/eventconfigs/avis-de-la-car-sur-recours",
+        "uuid": "97cef4eb3e23476c80438455b7d10a8b"
+    },
+    {
+        "order": 10,
+        "path": "/urbanisme/portal_urban/envclassbordering/eventconfigs/decision-recours",
+        "uuid": "3b007362b10b4c7cb4d401eebdd660d2"
+    },
+    {
+        "order": 11,
+        "path": "/urbanisme/portal_urban/envclassbordering/eventconfigs/affichage-du-recours",
+        "uuid": "1d466f7b29a7492d92425ab39d2cbeb7"
+    },
+    {
+        "order": 12,
+        "path": "/urbanisme/portal_urban/envclassbordering/eventconfigs/renonciation",
+        "uuid": "32acab79f3d34d7ab0fe9b70811b9ab8"
     }
 ]

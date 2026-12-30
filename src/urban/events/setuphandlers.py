@@ -29,6 +29,8 @@ def post_install(context):
     if config_folder_id not in portal_urban.codt_buildlicence.keys():
         config_folder_id = "eventconfigs"
         replacements = [("urbaneventtypes", config_folder_id)]
+    # import_all_config also orders the imported content with the *_ordering.json
+    # files of the profile
     for config in configs:
         import_all_config(
             "./profiles/config/{0}".format(config),
