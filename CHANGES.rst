@@ -8,6 +8,25 @@ Changelog
 
 .. towncrier release notes start
 
+1.0.7 (2026-12-31)
+------------------
+
+New features:
+
+
+- Add the decision of appeal event config for all appeal licence types
+  Set missing key dates on appeal event configs
+  Order appeal event configs
+  [WBoudabous] (URB-3870)
+
+
+Bug fixes:
+
+
+- Give appeal event configs dedicated markers, so the NOTICe import can no longer pick the wrong event config: `IAbandonEvent` replaced by `IRenunciationEvent` on `renonciation`, `IDisplayingTheDecisionEvent` by `IAppealDisplayEvent` on `affichage-du-recours`, `IOpinionRequestEvent` by `IAppealOpinionEvent` on `avis-de-la-car-sur-recours`, and `IAppealDepositEvent` added on `depot-d2019un-recours`
+  [WBoudabous] (URB-3870)
+
+
 1.0.6 (2026-12-17)
 ------------------
 
